@@ -196,19 +196,16 @@ console.log(findMissing([1, 1]));
 // findRepeated("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT") → ["AAAAACCCCC", "CCCCCAAAAA"]
 function findRepeated(dna) {
   // TON CODE ICI (utilise Set pour tracker les vus et les répétés)
-  const totalSubstring = dna.length - 10 + 1;
-  const seen = new Set();      // ce qu'on a déjà vu
-  const repeated = new Set();  // ce qui se répète (unique)
-  
+  const seen = new Set(); // ce qu'on a déjà vu
+  const repeated = new Set(); // ce qui se répète (unique)
+
   for (let i = 0; i <= dna.length - 10; i++) {
     const sequence = dna.slice(i, i + 10);
     if (seen.has(sequence)) repeated.add(sequence);
     seen.add(sequence);
   }
-  console.log("dna.length  => ", dna.length);
-  console.log("totalSubstring => ", totalSubstring);
-  console.log("seen => ", seen);
-  return [...repeated]
+
+  return [...repeated];
 }
 console.log(findRepeated("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT"));
 
@@ -218,16 +215,43 @@ console.log(findRepeated("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT"));
 // symmetricDiff([1,2,3], [2,3,4,5]) → [1, 4, 5]
 function symmetricDiff(arr1, arr2) {
   // TON CODE ICI
+  const set1 = new Set(arr1);
+  const set2 = new Set(arr2);
+  const diff = [];
+
+  for (const item of set1) {
+    if (!set2.has(item)) diff.push(item);
+  }
+
+  for (const item of set2) {
+    if (!set1.has(item)) diff.push(item);
+  }
+
+  return diff;
 }
 console.log(symmetricDiff([1, 2, 3], [2, 3, 4, 5]));
 
 //======================================================
 // Exo 14: Count Unique Pairs with Target Sum
 // Compte le nombre de paires uniques qui somment à target
-// countPairs([1,5,7,1,5], 6) → 2 (paires: [1,5] et [1,5] mais on compte qu'une fois)
+// countPairs([1,5,7,1,5], 6) → 1 (paires: [1,5] et [1,5] mais on compte qu'une fois)
 // countPairs([1,1,1,1], 2) → 1 (paire: [1,1])
 function countPairs(arr, target) {
   // TON CODE ICI (utilise Set pour éviter les doublons de paires)
+  const seen = new Set();
+  const pairs = new Set();
+
+  for (const num of arr) {
+    const complement = target - num;
+
+    if (seen.has(complement)) {
+      const pair = [Math.min(num, complement), Math.max(num, complement)].join(",");
+      pairs.add(pair)
+    }
+    seen.add(num);
+  }
+
+  return pairs.size;
 }
 console.log(countPairs([1, 5, 7, 1, 5], 6));
 console.log(countPairs([1, 1, 1, 1], 2));
@@ -239,6 +263,24 @@ console.log(countPairs([1, 1, 1, 1], 2));
 // longestConsecutive([0,3,7,2,5,8,4,6,0,1]) → 9 (séquence: [0,1,2,3,4,5,6,7,8])
 function longestConsecutive(arr) {
   // TON CODE ICI (utilise Set pour lookup O(1))
+  const set = new Set(arr);
+  let maxLength = 0;
+
+  for (const num of arr) {
+    if (set.has(num - 1)) continue;
+
+    let currentNumber = num;
+    let currentLength = 1;
+
+    while (set.has(currentNumber + 1)) {
+      currentNumber++;
+      currentLength++;
+    }
+
+    maxLength = Math.max(maxLength, currentLength);
+  }
+
+  return maxLength;
 }
 console.log(longestConsecutive([100, 4, 200, 1, 3, 2]));
 console.log(longestConsecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]));
