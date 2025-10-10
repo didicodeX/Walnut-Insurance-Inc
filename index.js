@@ -84,7 +84,7 @@
 // -----
 // function findMissing(arr) {
 //   // TON CODE ICI
-//   for(let i = 1; i <= arr.length + 1; i++){
+//   for(let i = 1; i <= arr.length; i++){
 //     if(!arr.includes(i)) return i
 //   }
 // }

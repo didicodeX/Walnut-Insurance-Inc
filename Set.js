@@ -5,7 +5,7 @@
 // removeDuplicates([1, 2, 2, 3, 4, 4, 5]) → [1, 2, 3, 4, 5]
 function removeDuplicates(arr) {
   // TON CODE ICI
-  return [...new Set(arr)]
+  return [...new Set(arr)];
 }
 console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));
 
@@ -17,11 +17,11 @@ console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));
 function hasDuplicates(arr) {
   // TON CODE ICI
   // return arr.length !== new Set(arr).size
-  const seen = new Set()
+  const seen = new Set();
 
-  for(const item of arr){
-    if(seen.has(item)) return true
-    else seen.add(item)
+  for (const item of arr) {
+    if (seen.has(item)) return true;
+    else seen.add(item);
   }
 
   return false;
@@ -36,7 +36,7 @@ console.log(hasDuplicates([1, 2, 2, 3]));
 // uniqueChars("aaa") → 1
 function uniqueChars(str) {
   // TON CODE ICI
-  return new Set(str).size
+  return new Set(str).size;
 }
 console.log(uniqueChars("hello"));
 console.log(uniqueChars("aaa"));
@@ -50,16 +50,15 @@ console.log(uniqueChars("aaa"));
 function firstUnique(str) {
   // TON CODE ICI (tu peux combiner Set et Map)
 
-  const map = new Map;
+  const map = new Map();
 
-  for(const char of str){
-    map.set(char,(map.get(char) ?? 0) + 1)
+  for (const char of str) {
+    map.set(char, (map.get(char) ?? 0) + 1);
   }
 
-  for(const [key, value] of map){
-    if(value === 1) return key
+  for (const [key, value] of map) {
+    if (value === 1) return key;
   }
-  
 }
 console.log(firstUnique("leetcode"));
 console.log(firstUnique("loveleetcode"));
@@ -74,10 +73,10 @@ function intersection(arr1, arr2) {
   // TON CODE ICI
 
   // Set
-  const set1 = new Set(arr1)
-  const set2 = new Set(arr2)
+  const set1 = new Set(arr1);
+  const set2 = new Set(arr2);
 
-  return [...set1].filter(x => set2.has(x))
+  return [...set1].filter((x) => set2.has(x));
 
   // // Includes
   // return arr1.filter(x => arr2.includes(x))
@@ -91,6 +90,7 @@ console.log(intersection([1, 2, 3], [4, 5, 6]));
 // union([1, 2, 3], [3, 4, 5]) → [1, 2, 3, 4, 5]
 function union(arr1, arr2) {
   // TON CODE ICI
+  return [...new Set([...arr1, ...arr2])];
 }
 console.log(union([1, 2, 3], [3, 4, 5]));
 
@@ -100,6 +100,9 @@ console.log(union([1, 2, 3], [3, 4, 5]));
 // difference([1, 2, 3, 4], [2, 3]) → [1, 4]
 function difference(arr1, arr2) {
   // TON CODE ICI
+  const set1 = new Set(arr1);
+  const set2 = new Set(arr2);
+  return [...set1].filter((x) => !set2.has(x));
 }
 console.log(difference([1, 2, 3, 4], [2, 3]));
 
@@ -110,6 +113,13 @@ console.log(difference([1, 2, 3, 4], [2, 3]));
 // isSubset([1, 2, 3], [3, 4, 5]) → false
 function isSubset(arr1, arr2) {
   // TON CODE ICI
+  const set1 = new Set(arr1);
+  return arr2.every((item) => set1.has(item));
+  // for (const item of arr2) {
+  //   if (!set1.has(item)) return false;
+  // }
+
+  // return true;
 }
 console.log(isSubset([1, 2, 3, 4, 5], [2, 3, 4]));
 console.log(isSubset([1, 2, 3], [3, 4, 5]));
@@ -122,6 +132,25 @@ console.log(isSubset([1, 2, 3], [3, 4, 5]));
 // longestUnique("pwwkew") → 3 ("wke")
 function longestUnique(str) {
   // TON CODE ICI (utilise Set avec sliding window)
+  if (!str) return 0;
+
+  const seen = new Set();
+  let left = 0;
+  let maxLen = 0;
+
+  for (let right = 0; right < str.length; right++) {
+    const char = str[right];
+
+    while (seen.has(char)) {
+      seen.delete(str[left]);
+      left++;
+    }
+
+    seen.add(char);
+    maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
 }
 console.log(longestUnique("abcabcbb"));
 console.log(longestUnique("bbbbb"));
@@ -148,6 +177,15 @@ console.log(containsNearbyDuplicate([1, 2, 3, 1, 2, 3], 2));
 // findMissing([1,1]) → [2]
 function findMissing(arr) {
   // TON CODE ICI
+  const set = new Set(arr);
+  const n = arr.length;
+  const missing = [];
+
+  for (let i = 1; i <= n; i++) {
+    if (!set.has(i)) missing.push(i);
+  }
+
+  return missing;
 }
 console.log(findMissing([4, 3, 2, 7, 8, 2, 3, 1]));
 console.log(findMissing([1, 1]));
@@ -158,6 +196,19 @@ console.log(findMissing([1, 1]));
 // findRepeated("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT") → ["AAAAACCCCC", "CCCCCAAAAA"]
 function findRepeated(dna) {
   // TON CODE ICI (utilise Set pour tracker les vus et les répétés)
+  const totalSubstring = dna.length - 10 + 1;
+  const seen = new Set();      // ce qu'on a déjà vu
+  const repeated = new Set();  // ce qui se répète (unique)
+  
+  for (let i = 0; i <= dna.length - 10; i++) {
+    const sequence = dna.slice(i, i + 10);
+    if (seen.has(sequence)) repeated.add(sequence);
+    seen.add(sequence);
+  }
+  console.log("dna.length  => ", dna.length);
+  console.log("totalSubstring => ", totalSubstring);
+  console.log("seen => ", seen);
+  return [...repeated]
 }
 console.log(findRepeated("AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT"));
 
