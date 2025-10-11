@@ -1,151 +1,283 @@
 // ========== EXERCICES MAP ==========
 
-// // Exo 1: Compter les occurrences de chaque lettre
-// // countLetters("hello") → Map { 'h' => 1, 'e' => 1, 'l' => 2, 'o' => 1 }
-// function countLetters(str) {
-//   // TON CODE ICI
-//   const count = new Map();
-//   for(char of str){
-//     if(count.has(char)) count.set(char, (count.get(char) + 1))
-//     else count.set(char,1)
-//   }
-//   return count
-// }
-// console.log(countLetters("hello"));
-
-// // Exo 2: Trouver la première lettre qui apparaît 2 fois
-// // firstDuplicate("abcda") → "a"
-// // firstDuplicate("abcdef") → null
-// function firstDuplicate(str) {
-//   // TON CODE ICI
-//   const count = new Map();
-
-//   for (char of str) {
-//     if (count.has(char)) count.set(char, count.get(char) + 1);
-//     else count.set(char, 1);
-//   }
-//   console.log(count);
-
-//   for (const [key, value] of count) {
-//     if (value === 2) return key;
-//     else return null;
-//   }
-// }
-// console.log(firstDuplicate("abcdef"));
-
-// // Exo 3: Grouper des personnes par âge
-// // Input: [{name: "Bob", age: 25}, {name: "Alice", age: 25}, {name: "Tom", age: 30}]
-// // Output: Map { 25 => ["Bob", "Alice"], 30 => ["Tom"] }
-// function groupByAge(people) {
-//   // TON CODE ICI
-//   const sameAge = new Map();
-//   for (const person of people) {
-//     console.log(person);
-//     if (sameAge.has(person.age)) {
-//       sameAge.get(person.age).push(person.name);
-//     } else {
-//       sameAge.set(person.age, [person.name]);
-//     }
-//   }
-//   return sameAge;
-// }
-// console.log(
-//   groupByAge([
-//     { name: "Bob", age: 25 },
-//     { name: "Alice", age: 25 },
-//     { name: "Tom", age: 30 },
-//   ])
-// );
-
-// // Exo 4: Vérifier si deux strings sont anagrammes avec Map
-// // areAnagrams("listen", "silent") → true
-// // areAnagrams("hello", "world") → false
-// function areAnagrams(str1, str2) {
-//   // TON CODE ICI
-//   const format = str => str.toLowerCase().replace(/\s+/g, '').split('').sort().join('');
-//   return format(str1) === format(str2);
-// }
-// console.log(areAnagrams("listen", "silent"));
-// console.log(areAnagrams("hello", "world"));
-
-// Exo 5: Trouver l'élément le plus fréquent
-// mostFrequent([1, 2, 2, 3, 3, 3]) → 3
-// function mostFrequent(arr) {
-//   // TON CODE ICI
-//   const count = new Map();
-
-//   for (const el of arr) {
-//     count.set(el, (count.get(el) ?? 0) + 1);
-//   }
-
-//   let mostElement = null;
-//   let mostCount = 0;
-
-//   for (const [key, value] of count) {
-//     if (value > mostCount) {
-//       mostCount = value;
-//       mostElement = key;
-//     }
-//   }
-//   return mostElement;
-// }
-// console.log(mostFrequent([1, 2, 2, 4, 3, 3]));
-
-// // Exo 6: Créer un cache simple
-// // Le cache stocke des résultats pour éviter de recalculer
-// function expensiveCalculation(n) {
-//   console.log(`Calcul pour ${n}...`);
-//   return n * n;
-// }
-
-// const cache = new Map();
-
-// function cachedCalculation(n) {
-//   // Si déjà dans cache, retourne la valeur
-//   if (cache.has(n)) return cache.get(n);
-//   // Sinon, calcule, stocke dans cache, et retourne
-//   const result = expensiveCalculation(n);
-//   cache.set(n, result);
-//   return result;
-//   // TON CODE ICI
-// }
-
-// console.log(cachedCalculation(5)); // "Calcul pour 5..." puis 25
-// console.log(cachedCalculation(5)); // 25 (pas de calcul, vient du cache)
-// console.log(cachedCalculation(3)); // "Calcul pour 3..." puis 9
-
-// // Exo 7: Inverser une Map (clés deviennent valeurs, valeurs deviennent clés)
-// // Input: Map { 'a' => 1, 'b' => 2 }
-// // Output: Map { 1 => 'a', 2 => 'b' }
-// function reverseMap(map) {
-//   // TON CODE ICI
-//   const reversed = new Map();
-  
-//   for(const [key, value] of map){
-//     reversed.set(value,key)
-//   }
-//   return reversed
-// }
-// const original = new Map([['a', 1], ['b', 2]]);
-// console.log(reverseMap(original));
-
-// Exo 8: Compter les mots avec au moins N occurrences
-// wordsWithMinCount("hello world hello", 2) → ["hello"]
-function wordsWithMinCount(str, minCount) {
+// Exo 1: Compter les occurrences de chaque lettre
+// countLetters("hello") → Map { 'h' => 1, 'e' => 1, 'l' => 2, 'o' => 1 }
+function countLetters(str) {
   // TON CODE ICI
   const count = new Map();
-  let occ = [];
+  for (const char of str) {
+    count.set(char, (count.get(char) ?? 0) + 1);
+  }
+  return count;
+}
+console.log(countLetters("hello"));
 
-  for(const word of str.split(" ")){
-    count.set(word, (count.get(word) ?? 0) + 1)
+//======================================================
+// Exo 2: Trouver la première lettre qui apparaît 2 fois
+// firstDuplicate("abcda") → "a"
+// firstDuplicate("abcdef") → null
+function firstDuplicate(str) {
+  // TON CODE ICI
+  const count = new Map();
+  for (const char of str) {
+    count.set(char, (count.get(char) ?? 0) + 1);
   }
 
   for (const [key, value] of count) {
-    if (value >= minCount) occ.push(key);
+    if (value === 2) return key;
   }
-  // ou
-  // return [...count].filter(([word, cnt]) => cnt >= minCount).map(([word]) => word);
-  console.log(count);
-  return occ
+  return null;
+}
+console.log(firstDuplicate("abcda"));
+console.log(firstDuplicate("abcdef"));
+
+//======================================================
+// Exo 3: Grouper des personnes par âge
+// Input: [{name: "Bob", age: 25}, {name: "Alice", age: 25}, {name: "Tom", age: 30}]
+// Output: Map { 25 => ["Bob", "Alice"], 30 => ["Tom"] }
+function groupByAge(people) {
+  // TON CODE ICI
+  const count = new Map();
+  for (const person of people) {
+    if (count.has(person.age)) count.get(person.age).push(person.name);
+    else count.set(person.age, [person.name]);
+  }
+  return count;
+}
+console.log(
+  groupByAge([
+    { name: "Bob", age: 25 },
+    { name: "Alice", age: 25 },
+    { name: "Tom", age: 30 },
+  ])
+);
+
+//======================================================
+// Exo 4: Trouver l'élément le plus fréquent
+// mostFrequent([1, 2, 2, 3, 3, 3]) → 3
+function mostFrequent(arr) {
+  // TON CODE ICI
+  const count = new Map();
+
+  for (const num of arr) {
+    count.set(num, (count.get(num) ?? 0) + 1);
+  }
+
+  let frequentNum = 0;
+  let frequency = 0;
+
+  for (const [key, value] of count) {
+    if (value > frequency) {
+      frequentNum = key;
+      frequency = value;
+    }
+  }
+
+  return frequentNum;
+}
+console.log(mostFrequent([1, 2, 2, 2, 2, 3, 3, 3]));
+
+//======================================================
+// Exo 5: Compter les mots avec au moins N occurrences
+// wordsWithMinCount("hello world hello test test test", 2) → ["hello", "test"]
+function wordsWithMinCount(str, minCount) {
+  // TON CODE ICI
+  const words = new Map();
+  const sentence = str.split(" ");
+  const wordOcc = [];
+
+  for (const word of sentence) {
+    words.set(word, (words.get(word) ?? 0) + 1);
+  }
+
+  for (const [word, count] of words) {
+    if (count >= minCount) wordOcc.push(word);
+  }
+
+  return wordOcc;
 }
 console.log(wordsWithMinCount("hello world hello test test test", 2));
+
+//======================================================
+// Exo 6: Two Sum (retourne les indices)
+// Trouve deux indices dont les valeurs somment à target
+// twoSum([2, 7, 11, 15], 9) → [0, 1] (car 2 + 7 = 9)
+// twoSum([3, 2, 4], 6) → [1, 2] (car 2 + 4 = 6)
+function twoSum(nums, target) {
+  // TON CODE ICI (utilise Map pour stocker valeur → index)
+  const pairs = [];
+  // const numIndex = new Map();
+  // for(let i = 0; i < nums.length; i++){
+  //   numIndex.set(nums[i], i)
+  // }
+  // console.log(numIndex);
+
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] + nums[i + 1] === target) pairs.push(...[i, i + 1]);
+  }
+
+  return pairs;
+}
+console.log(twoSum([2, 7, 11, 15], 9));
+console.log(twoSum([3, 2, 4], 6));
+
+//======================================================
+// Exo 7: First Non-Repeating Character
+// Trouve le premier caractère qui n'apparaît qu'une seule fois
+// firstNonRepeating("leetcode") → "l"
+// firstNonRepeating("loveleetcode") → "v"
+// firstNonRepeating("aabb") → null
+function firstNonRepeating(str) {
+  // TON CODE ICI
+  const repeated = new Map();
+
+  for (const char of str) {
+    repeated.set(char, (repeated.get(char) ?? 0) + 1);
+  }
+
+  for (const [char, count] of repeated) {
+    if (count === 1) return char;
+  }
+
+  return null;
+}
+console.log(firstNonRepeating("leetcode"));
+console.log(firstNonRepeating("loveleetcode"));
+console.log(firstNonRepeating("aabb"));
+
+//======================================================
+// Exo 8: Isomorphic Strings
+// Vérifie si deux strings sont isomorphes (même pattern)
+// isIsomorphic("egg", "add") → true (e→a, g→d)
+// isIsomorphic("foo", "bar") → false
+// isIsomorphic("paper", "title") → true
+function isIsomorphic(s, t) {
+  // TON CODE ICI (utilise deux Maps pour mapper s→t et t→s)
+}
+console.log(isIsomorphic("egg", "add"));
+console.log(isIsomorphic("foo", "bar"));
+console.log(isIsomorphic("paper", "title"));
+
+//======================================================
+// Exo 9: Group Anagrams
+// Groupe les anagrammes ensemble
+// groupAnagrams(["eat","tea","tan","ate","nat","bat"])
+// → [["eat","tea","ate"], ["tan","nat"], ["bat"]]
+function groupAnagrams(strs) {
+  // TON CODE ICI (utilise Map avec clé = string triée)
+  const anagram = new Map();
+
+  for (const str of strs) {
+    const cleaned = str.split("").sort();
+    if (anagram.has(cleaned)) anagram.get(cleaned).push(str);
+    else anagram.set(cleaned, [str]);
+  }
+  const group = [];
+
+  for(const [key, value] of anagram){
+    if(value.split("").sort() === key)
+      group.push([value])
+  }
+
+  return anagram;
+}
+console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
+
+//======================================================
+// Exo 10: Top K Frequent Elements
+// Retourne les K éléments les plus fréquents
+// topKFrequent([1,1,1,2,2,3], 2) → [1, 2]
+// topKFrequent([1], 1) → [1]
+function topKFrequent(nums, k) {
+  // TON CODE ICI (compte avec Map, puis trie)
+}
+console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
+console.log(topKFrequent([1], 1));
+
+//======================================================
+// Exo 11: Valid Anagram avec caractères spéciaux
+// Vérifie si t est un anagramme de s
+// isAnagram("anagram", "nagaram") → true
+// isAnagram("rat", "car") → false
+function isAnagram(s, t) {
+  // TON CODE ICI (utilise Map pour compter)
+}
+console.log(isAnagram("anagram", "nagaram"));
+console.log(isAnagram("rat", "car"));
+
+//======================================================
+// Exo 12: Subarray Sum Equals K
+// Compte le nombre de subarrays dont la somme = k
+// subarraySum([1,1,1], 2) → 2 (subarrays: [1,1] et [1,1])
+// subarraySum([1,2,3], 3) → 2 (subarrays: [1,2] et [3])
+function subarraySum(nums, k) {
+  // TON CODE ICI (utilise Map pour stocker les sommes cumulatives)
+}
+console.log(subarraySum([1, 1, 1], 2));
+console.log(subarraySum([1, 2, 3], 3));
+
+//======================================================
+// Exo 13: Longest Substring with At Most K Distinct Characters
+// Trouve la longueur de la plus longue substring avec au max K caractères distincts
+// lengthOfLongestSubstringKDistinct("eceba", 2) → 3 ("ece")
+// lengthOfLongestSubstringKDistinct("aa", 1) → 2 ("aa")
+function lengthOfLongestSubstringKDistinct(s, k) {
+  // TON CODE ICI (utilise Map avec sliding window)
+}
+console.log(lengthOfLongestSubstringKDistinct("eceba", 2));
+console.log(lengthOfLongestSubstringKDistinct("aa", 1));
+
+//======================================================
+// Exo 14: Word Pattern
+// Vérifie si pattern match avec str (même structure)
+// wordPattern("abba", "dog cat cat dog") → true
+// wordPattern("abba", "dog cat cat fish") → false
+// wordPattern("aaaa", "dog cat cat dog") → false
+function wordPattern(pattern, str) {
+  // TON CODE ICI (utilise deux Maps pour bijection)
+}
+console.log(wordPattern("abba", "dog cat cat dog"));
+console.log(wordPattern("abba", "dog cat cat fish"));
+console.log(wordPattern("aaaa", "dog cat cat dog"));
+
+//======================================================
+// Exo 15: LRU Cache (Least Recently Used)
+// Implémente un cache LRU avec capacité limitée
+// Quand plein, supprime l'élément le moins récemment utilisé
+class LRUCache {
+  constructor(capacity) {
+    // TON CODE ICI (utilise Map car préserve l'ordre d'insertion)
+  }
+
+  get(key) {
+    // TON CODE ICI
+  }
+
+  put(key, value) {
+    // TON CODE ICI
+  }
+}
+
+const cache = new LRUCache(2);
+cache.put(1, 1);
+cache.put(2, 2);
+console.log(cache.get(1)); // 1
+cache.put(3, 3); // supprime key 2
+console.log(cache.get(2)); // null
+cache.put(4, 4); // supprime key 1
+console.log(cache.get(1)); // null
+console.log(cache.get(3)); // 3
+console.log(cache.get(4)); // 4
+
+//======================================================
+// TIPS Map:
+// - new Map() → créer
+// - map.set(key, value) → ajouter/modifier
+// - map.get(key) → récupérer valeur
+// - map.has(key) → vérifier si existe
+// - map.delete(key) → supprimer
+// - map.size → nombre d'entrées
+// - map.clear() → tout vider
+// - for (const [key, value] of map) → itérer
+// - Map préserve l'ordre d'insertion des clés!
+// - Clés peuvent être n'importe quel type (objets, fonctions, etc.)
