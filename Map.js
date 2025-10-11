@@ -170,8 +170,6 @@ function isIsomorphic(s, t) {
     mapST.set(a, b);
     mapTS.set(b, a);
   }
-  console.log("mapST \n", mapST);
-  console.log("mapTS \n", mapTS);
 
   return true;
 }
@@ -197,7 +195,6 @@ function groupAnagrams(strs) {
       anagram.set(sorted, [str]);
     }
   }
-  console.log(anagram);
 
   return [...anagram.values()];
 }
@@ -211,17 +208,16 @@ console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 function topKFrequent(nums, k) {
   // TON CODE ICI (compte avec Map, puis trie)
   const frequent = new Map();
-  const frequentElements = [];
 
   for (const num of nums) {
     frequent.set(num, (frequent.get(num) ?? 0) + 1);
   }
 
-  for (const [num, frequency] of frequent) {
-    if (frequency >= k) frequentElements.push(num);
-  }
-  
-  return frequentElements;
+  // Convertir en array, trier par fréquence décroissante, prendre les k premiers
+  return [...frequent.entries()]
+    .sort((a, b) => b[1] - a[1]) // trie par fréquence décroissante
+    .slice(0, k) // prend les k premiers
+    .map(([num]) => num); // garde seulement les nombres
 }
 console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
 console.log(topKFrequent([1], 1));
@@ -233,8 +229,23 @@ console.log(topKFrequent([1], 1));
 // isAnagram("rat", "car") → false
 function isAnagram(s, t) {
   // TON CODE ICI (utilise Map pour compter)
-  const format = (str) => str.split("").sort().join("");
-  return format(s) === format(t);
+  if (s.length !== t.length) return false;
+
+  const countS = new Map();
+
+  // Compter les caractères de s
+  for (const char of s) {
+    countS.set(char, (countS.get(char) ?? 0) + 1);
+  }
+
+  // Décrémenter avec les caractères de t
+  for (const char of t) {
+    if (!countS.has(char)) return false;
+    countS.set(char, countS.get(char) - 1);
+    if (countS.get(char) === 0) countS.delete(char);
+  }
+
+  return countS.size === 0;
 }
 console.log(isAnagram("anagram", "nagaram"));
 console.log(isAnagram("rat", "car"));
@@ -246,6 +257,25 @@ console.log(isAnagram("rat", "car"));
 // subarraySum([1,2,3], 3) → 2 (subarrays: [1,2] et [3])
 function subarraySum(nums, k) {
   // TON CODE ICI (utilise Map pour stocker les sommes cumulatives)
+  const sumCount = new Map();
+  sumCount.set(0, 1); // somme 0 apparaît 1 fois (début)
+
+  let count = 0;
+  let currentSum = 0;
+
+  for (const num of nums) {
+    currentSum += num;
+
+    // Si (currentSum - k) existe, on a trouvé des subarrays
+    if (sumCount.has(currentSum - k)) {
+      count += sumCount.get(currentSum - k);
+    }
+
+    // Ajouter la somme actuelle au Map
+    sumCount.set(currentSum, (sumCount.get(currentSum) || 0) + 1);
+  }
+
+  return count;
 }
 console.log(subarraySum([1, 1, 1], 2));
 console.log(subarraySum([1, 2, 3], 3));
@@ -257,6 +287,30 @@ console.log(subarraySum([1, 2, 3], 3));
 // lengthOfLongestSubstringKDistinct("aa", 1) → 2 ("aa")
 function lengthOfLongestSubstringKDistinct(s, k) {
   // TON CODE ICI (utilise Map avec sliding window)
+  if (k === 0) return 0;
+
+  const charCount = new Map();
+  let left = 0;
+  let maxLen = 0;
+
+  for (let right = 0; right < s.length; right++) {
+    const char = s[right];
+    charCount.set(char, (charCount.get(char) || 0) + 1);
+
+    // Si on a plus de k caractères distincts, réduire la fenêtre
+    while (charCount.size > k) {
+      const leftChar = s[left];
+      charCount.set(leftChar, charCount.get(leftChar) - 1);
+      if (charCount.get(leftChar) === 0) {
+        charCount.delete(leftChar);
+      }
+      left++;
+    }
+
+    maxLen = Math.max(maxLen, right - left + 1);
+  }
+
+  return maxLen;
 }
 console.log(lengthOfLongestSubstringKDistinct("eceba", 2));
 console.log(lengthOfLongestSubstringKDistinct("aa", 1));
@@ -269,6 +323,29 @@ console.log(lengthOfLongestSubstringKDistinct("aa", 1));
 // wordPattern("aaaa", "dog cat cat dog") → false
 function wordPattern(pattern, str) {
   // TON CODE ICI (utilise deux Maps pour bijection)
+  const words = str.split(" ");
+
+  if (pattern.length !== words.length) return false;
+
+  const map1 = new Map();
+  const map2 = new Map();
+
+  for (let i = 0; i < pattern.length; i++) {
+    const char = pattern[i];
+    const word = words[i];
+
+    if (
+      (map1.has(char) && map1.get(char) !== word) ||
+      (map2.has(word) && map2.get(word) !== char)
+    ) {
+      return false;
+    }
+
+    map1.set(char, word);
+    map2.set(word, char);
+  }
+
+  return true;
 }
 console.log(wordPattern("abba", "dog cat cat dog"));
 console.log(wordPattern("abba", "dog cat cat fish"));
@@ -281,14 +358,37 @@ console.log(wordPattern("aaaa", "dog cat cat dog"));
 class LRUCache {
   constructor(capacity) {
     // TON CODE ICI (utilise Map car préserve l'ordre d'insertion)
+    this.capacity = capacity;
+    this.cache = new Map();
   }
 
   get(key) {
     // TON CODE ICI
+    if (!this.cache.has(key)) return null;
+
+    // Récupérer la valeur et la remettre à la fin (plus récente)
+    const value = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, value);
+
+    return value;
   }
 
   put(key, value) {
     // TON CODE ICI
+    // Si la clé existe déjà, la supprimer (on va la remettre à la fin)
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+    }
+
+    // Si capacité dépassée, supprimer le plus ancien (premier)
+    if (this.cache.size >= this.capacity) {
+      const firstKey = this.cache.keys().next().value;
+      this.cache.delete(firstKey);
+    }
+
+    // Ajouter le nouveau (ou mis à jour) à la fin
+    this.cache.set(key, value);
   }
 }
 
