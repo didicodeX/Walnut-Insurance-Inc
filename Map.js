@@ -105,18 +105,19 @@ console.log(wordsWithMinCount("hello world hello test test test", 2));
 // twoSum([3, 2, 4], 6) → [1, 2] (car 2 + 4 = 6)
 function twoSum(nums, target) {
   // TON CODE ICI (utilise Map pour stocker valeur → index)
-  const pairs = [];
-  // const numIndex = new Map();
-  // for(let i = 0; i < nums.length; i++){
-  //   numIndex.set(nums[i], i)
-  // }
-  // console.log(numIndex);
+  const seen = new Map();
 
   for (let i = 0; i < nums.length; i++) {
-    if (nums[i] + nums[i + 1] === target) pairs.push(...[i, i + 1]);
+    const complement = target - nums[i];
+
+    if (seen.has(complement)) {
+      return [seen.get(complement), i];
+    }
+
+    seen.set(nums[i], i);
   }
 
-  return pairs;
+  return [];
 }
 console.log(twoSum([2, 7, 11, 15], 9));
 console.log(twoSum([3, 2, 4], 6));
@@ -153,6 +154,26 @@ console.log(firstNonRepeating("aabb"));
 // isIsomorphic("paper", "title") → true
 function isIsomorphic(s, t) {
   // TON CODE ICI (utilise deux Maps pour mapper s→t et t→s)
+  const mapST = new Map();
+  const mapTS = new Map();
+
+  for (let i = 0; i < s.length; i++) {
+    const a = s[i];
+    const b = t[i];
+
+    if (
+      (mapST.has(a) && mapST.get(a) !== b) ||
+      (mapTS.has(b) && mapTS.get(b) !== a)
+    )
+      return false;
+
+    mapST.set(a, b);
+    mapTS.set(b, a);
+  }
+  console.log("mapST \n", mapST);
+  console.log("mapTS \n", mapTS);
+
+  return true;
 }
 console.log(isIsomorphic("egg", "add"));
 console.log(isIsomorphic("foo", "bar"));
@@ -168,18 +189,17 @@ function groupAnagrams(strs) {
   const anagram = new Map();
 
   for (const str of strs) {
-    const cleaned = str.split("").sort();
-    if (anagram.has(cleaned)) anagram.get(cleaned).push(str);
-    else anagram.set(cleaned, [str]);
-  }
-  const group = [];
+    const sorted = str.split("").sort().join("");
 
-  for(const [key, value] of anagram){
-    if(value.split("").sort() === key)
-      group.push([value])
+    if (anagram.has(sorted)) {
+      anagram.get(sorted).push(str);
+    } else {
+      anagram.set(sorted, [str]);
+    }
   }
+  console.log(anagram);
 
-  return anagram;
+  return [...anagram.values()];
 }
 console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 
@@ -190,6 +210,18 @@ console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 // topKFrequent([1], 1) → [1]
 function topKFrequent(nums, k) {
   // TON CODE ICI (compte avec Map, puis trie)
+  const frequent = new Map();
+  const frequentElements = [];
+
+  for (const num of nums) {
+    frequent.set(num, (frequent.get(num) ?? 0) + 1);
+  }
+
+  for (const [num, frequency] of frequent) {
+    if (frequency >= k) frequentElements.push(num);
+  }
+  
+  return frequentElements;
 }
 console.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));
 console.log(topKFrequent([1], 1));
@@ -201,6 +233,8 @@ console.log(topKFrequent([1], 1));
 // isAnagram("rat", "car") → false
 function isAnagram(s, t) {
   // TON CODE ICI (utilise Map pour compter)
+  const format = (str) => str.split("").sort().join("");
+  return format(s) === format(t);
 }
 console.log(isAnagram("anagram", "nagaram"));
 console.log(isAnagram("rat", "car"));
