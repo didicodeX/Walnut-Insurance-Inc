@@ -122,6 +122,49 @@ function twoSum(nums, target) {
 console.log(twoSum([2, 7, 11, 15], 9));
 console.log(twoSum([3, 2, 4], 6));
 
+function twoSumPairs(nums, target) {
+  const seen = new Set();  // ← Set!
+  const pairs = [];
+  
+  for (const num of nums) {
+    const complement = target - num;
+    
+    if (seen.has(complement)) {
+      pairs.push([complement, num]);  // ← Pas besoin d'index
+    }
+    
+    seen.add(num);  // ← Juste "j'ai vu ce nombre"
+  }
+  
+  return pairs;
+}
+
+console.log(twoSumPairs([2, 7, 11, 15], 9));      // [[2, 7]]
+console.log(twoSumPairs([3, 2, 4], 6));           // [[2, 4]]
+console.log(twoSumPairs([1, 5, 3, 2, 4], 6));     // [[1, 5], [2, 4]]
+console.log(twoSumPairs([3, 3], 6));              // [[3, 3]]
+
+function twoSumPairsUnique(nums, target) {
+  const seen = new Set();
+  const pairs = new Set();
+  
+  for (const num of nums) {
+    const complement = target - num;
+    
+    if (seen.has(complement)) {
+      // Toujours mettre le plus petit en premier
+      const pair = [Math.min(num, complement), Math.max(num, complement)].join(',');
+      pairs.add(pair);
+    }
+    
+    seen.add(num);
+  }
+  
+  return [...pairs].map(p => p.split(',').map(Number));
+}
+
+console.log(twoSumPairsUnique([2, 7, 7, 2, 11], 9));  // [[2, 7]] - pas de duplicatas
+
 //======================================================
 // Exo 7: First Non-Repeating Character
 // Trouve le premier caractère qui n'apparaît qu'une seule fois
