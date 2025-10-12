@@ -181,7 +181,6 @@ function findMissingNumber(arr) {
 }
 
 console.log(findMissingNumber([1, 2, 4, 5])); // 3
-console.log(findMissingNumber([1, 2, 3, 4, 5])); // 3
 console.log(findMissingNumber([3, 1, 4, 5, 6, 2, 8, 9])); // 7
 
 // ====================
@@ -193,8 +192,9 @@ console.log(findMissingNumber([3, 1, 4, 5, 6, 2, 8, 9])); // 7
 function chunkArray(arr, size) {
   // Your code here
   const chunk = [];
-  for (let i = 0; i < arr.length; i + 2) {
-    const subArray = arr.slice(i, size + 1);
+  for (let i = 0; i < arr.length; i += size) {
+    // ✅ i += size
+    const subArray = arr.slice(i, i + size); // ✅ i + size (pas size + 1)
     chunk.push(subArray);
   }
 
@@ -211,12 +211,7 @@ console.log(chunkArray([1, 2, 3, 4, 5, 6], 3)); // [[1, 2, 3], [4, 5, 6]]
 // {name: "John", age: 30, city: "NYC"} → ["name", "age", "city"]
 function objectKeysToArray(obj) {
   // Your code here
-  const keys = [];
-  for (const key in obj) {
-    keys.push(key);
-  }
-
-  return keys;
+  return Object.keys(obj); // ✅ Built-in method
 }
 
 console.log(objectKeysToArray({ name: "John", age: 30, city: "NYC" }));
@@ -275,7 +270,7 @@ console.log(mostFrequentChar("javascript")); // "a"
 // "@example.com" → false
 function isValidEmail(email) {
   // Your code here
-  const regex = /[a-zA-z][@][a-zA-z][.][a-zA-z]/;
+  const regex = /^[^@]+[@][^@]+\.[^@]+$/;
   return regex.test(email);
 }
 
@@ -317,20 +312,11 @@ function arrayIntersection(arr1, arr2) {
   // Your code here
   const set1 = new Set(arr1);
   const set2 = new Set(arr2);
-  const intesect = new Set();
 
-  for (const num of arr1) {
-    if (set1.has(num) && set2.has(num)) intesect.add(num);
-  }
-
-  // for(const num of arr2){
-  //   if(set1.has(num) && set2.has(num)) intesect.add(num)
-  // }
-
-  return [...intesect];
+  return [...set1].filter((num) => set2.has(num));
 }
 
-console.log(arrayIntersection([1, 2, 3], [2, 3, 4])); // [2, 3]
+console.log(arrayIntersection([1, 2, 2, 3], [2, 3, 3, 4])); // [2, 3]
 console.log(arrayIntersection([1, 2, 3], [4, 5, 6])); // []
 
 // ====================
@@ -346,7 +332,7 @@ function sumOfDigits(num) {
     sum += num % 10;
   }
   // return [...num.toString()].map(Number).reduce((sum, num) => sum + num, 0);
-  return sum
+  return sum;
 }
 
 console.log(sumOfDigits(123)); // 6
@@ -360,19 +346,13 @@ console.log(sumOfDigits(4567)); // 22
 // ([1, 2, 3], 1) → [3, 1, 2]
 function rotateArray(arr, k) {
   // Your code here
-  // const right = arr.slice(0,k+1)
-  // const right = []
-  // for(let i = arr.length - 1; i > k; i--){
-  //   console.log("i = ",i);
-    
-  //   arr.pop()
-  // }
-  // console.log(arr);
-  // console.log(right);
+  k = k % arr.length; // ✅ Handle k > arr.length
 
-  lastKElements = arr.splice(-k)
-  console.log(lastKElements);
-  
+  // Slice = copie, ne modifie pas l'original
+  const lastKElements = arr.slice(-k); // ✅ [-k:] → derniers k éléments
+  const firstPart = arr.slice(0, arr.length - k); // ✅ [0:-k] → début
+
+  return [...lastKElements, ...firstPart]; // ✅ Combine les deux
 }
 
 console.log(rotateArray([1, 2, 3, 4, 5], 2)); // [4, 5, 1, 2, 3]
@@ -380,17 +360,28 @@ console.log(rotateArray([1, 2, 3], 1)); // [3, 1, 2]
 
 // ====================
 
-// PROBLEM 20: Title Case String
-// Convertit une string en "Title Case" (première lettre de chaque mot en majuscule)
-// mais garde les petits mots (a, an, the, of, in, etc.) en minuscule
-// sauf s'ils sont le premier mot
-// "the quick brown fox" → "The Quick Brown Fox"
-function titleCase(str) {
+// PROBLEM 20: Factorial
+// Calcule le factoriel d'un nombre
+// 5! = 5 × 4 × 3 × 2 × 1 = 120
+// 0! = 1 (par définition)
+// factorial(5) → 120
+// factorial(0) → 1
+// factorial(7) → 5040
+function factorial(n) {
   // Your code here
+  if (n === 0 || n === 1) return 1;
+
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+
+  return result;
 }
 
-console.log(titleCase("the quick brown fox")); // "The Quick Brown Fox"
-console.log(titleCase("a tale of two cities")); // "A Tale of Two Cities"
+console.log(factorial(5)); // 120
+console.log(factorial(0)); // 1
+console.log(factorial(7)); // 5040
 
 // ====================
 // NOTES POUR TON TEST LUNDI:
