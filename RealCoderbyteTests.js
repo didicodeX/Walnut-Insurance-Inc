@@ -239,6 +239,7 @@ console.log(filterEven([10, 15, 20, 25])); // [10, 20]
 // "javascript" → "a"
 function mostFrequentChar(str) {
   // Your code here
+  // const count = str.split("").reduce((map, val) => map.set(val, (map.get(val) || 0) + 1), new Map())
   const count = new Map();
   let maxFrequency = 0;
   let mostChar = "";

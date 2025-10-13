@@ -57,17 +57,17 @@ function countLetter(str, letter) {
   // ton code ici
   const normalizedStr = str.toLowerCase();
   const normalizedLetter = letter.toLowerCase();
-  // let count = 0;
-  // for (const char of normalizedStr) {
-  //   if (char === normalizedLetter) count++;
-  // }
-  // return count;
-
-  const count = new Map();
+  let count = 0;
   for (const char of normalizedStr) {
-    count.set(char, (count.get(char) ?? 0) + 1);
+    if (char === normalizedLetter) count++;
   }
-  return count.get(normalizedLetter);
+  return count;
+
+  // const count = new Map();
+  // for (const char of normalizedStr) {
+  //   count.set(char, (count.get(char) ?? 0) + 1);
+  // }
+  // return count.get(normalizedLetter);
 }
 
 console.log(countLetter("Banane", "a")); // 2

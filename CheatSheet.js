@@ -128,7 +128,6 @@ COMMON PATTERNS:
   }, new Map())
   
   // Sum
-  arr.reduce((sum, val) => sum + val, 0)
   
   // Max/Min
   Math.max(...arr)
